@@ -135,12 +135,17 @@ class core_renderer extends \theme_boost\output\core_renderer {
             } else {
                 $heading = $this->page->cm->get_formatted_name();
 
+                // Select the first tag with a matching custom activity icon.
                 $tags = get_tags('course_modules', $this->page->cm->id);
-                $files = scandir($CFG->dirroot.'/course/format/roc2023/pix');
-                foreach ($tags as $tag) {
-                    foreach ($files as $filename) {
-                        if(strpos($filename, $tag->name) !== false) {
-                            $spring_icon_exists = true;
+                $pixdir = $CFG->dirroot . '/course/format/roc2023/pix';
+
+                if (is_dir($pixdir) && is_readable($pixdir)) {
+                    $files = scandir($pixdir) ?: [];
+
+                    foreach ($tags as $tag) {
+                        if (in_array($tag->name . '.png', $files, true) ||
+                            in_array($tag->name . '.svg', $files, true)) {
+                            $spring_icon_exists = $tag->name;
                             break;
                         }
                     }
@@ -149,7 +154,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 $purposeclass = '';// Origin: plugin_supports('mod', $this->page->activityname, FEATURE_MOD_PURPOSE);
                 $purposeclass .= ' activityiconcontainer';
                 if($spring_icon_exists) {
-                    $iconurl = $this->image_url($tag->name, 'format_roc2023');
+                    $iconurl = $this->image_url($spring_icon_exists, 'format_roc2023');
                 } else {
                     $iconurl = $this->page->cm->get_icon_url();
                     $purposeclass .= ' modicon_' . $this->page->activityname;

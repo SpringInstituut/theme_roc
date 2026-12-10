@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->release   = '2.0';         // Plugin for LLIP.
-$plugin->version   = 2023090501;
+$plugin->release   = '2.1';         // Plugin for LLIP.
+$plugin->version   = 2026121000;
 $plugin->requires  = 2020060900;
 $plugin->component = 'theme_roc';
 $plugin->dependencies = [
